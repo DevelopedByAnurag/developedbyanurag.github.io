@@ -1,402 +1,347 @@
-<!DOCTYPE html>
-<!--[if lt IE 7]>      <html class="no-js lt-ie9 lt-ie8 lt-ie7"> <![endif]-->
-<!--[if IE 7]>         <html class="no-js lt-ie9 lt-ie8"> <![endif]-->
-<!--[if IE 8]>         <html class="no-js lt-ie9"> <![endif]-->
-<!--[if gt IE 8]><!--> 
-<html class="no-js"><!--<![endif]--><head><meta charset="utf-8"><meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1"><title>Anurag Batra - Programmer -- Tech Lover - Free Thinker - Tech Enthusiast - </title><meta name="description" content=""><meta name="viewport" content="width=device-width"><link rel="icon" type="image/png" href="https://devlopersguide.com/wp-content/uploads/abc-1.png" /><link href="https://netdna.bootstrapcdn.com/font-awesome/3.2.1/css/font-awesome.css" rel="stylesheet"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.0/normalize.min.css"><link rel="stylesheet" href="css/main.css"><link rel="stylesheet" href="css/imghover.css"><script src="https://code.jquery.com/jquery-3.3.1.min.js" integrity="sha256-FgpCb/KJQlLNfOu91ta32o/NMZxltwRo8QtmkMRdAu8=" crossorigin="anonymous"></script><script src="js/jquery.hashchange.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.easytabs/3.2.0/jquery.easytabs.min.js"></script><script src="js/main.js"></script></head>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Anurag Batra — Agentic AI Engineer</title>
+  <meta name="description" content="Hi, I'm Anurag Batra, an Agentic AI Engineer (SDE-3) at Okta in Delhi. Multi-agent systems, retrieval, guardrails, and a long trail of curious side quests.">
+  <meta name="theme-color" content="#07080f">
+  <meta name="color-scheme" content="dark">
+  <link rel="canonical" href="https://developedbyanurag.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Anurag Batra — Agentic AI Engineer">
+  <meta property="og:description" content="A 3D, playable tour of how I build AI that does things, carefully.">
+  <meta property="og:url" content="https://developedbyanurag.github.io/">
+  <meta property="og:image" content="https://developedbyanurag.github.io/assets/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Caveat:wght@600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.classList.add("js");</script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Person","name":"Anurag Batra","jobTitle":"Software Development Engineer 3","worksFor":{"@type":"Organization","name":"Okta"},"address":{"@type":"PostalAddress","addressLocality":"Delhi","addressCountry":"IN"},"url":"https://developedbyanurag.github.io/","sameAs":["https://github.com/DevelopedByAnurag","https://www.linkedin.com/in/anuragbatra1999/"]}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
 
-<style type="text/css">body{-webkit-touch-callout:none;-webkit-user-select:none;-khtml-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none}</style>
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <div class="vignette" aria-hidden="true"></div>
+  <div class="progress" aria-hidden="true"><i id="progress"></i></div>
 
-  <body class="bg-fixed bg-1">
-<!--[if lt IE 7]>
-    <p class="chromeframe">You are using an <strong>outdated</strong> browser. Please <a href="http://browsehappy.com/">upgrade your browser</a> or <a href="http://www.google.com/chromeframe/?redirect=true">activate Google Chrome Frame</a> to improve your experience.</p>
-    <![endif]-->
-   <div class="main-container">
-    <div class="main wrapper clearfix">
-      <!-- Header Start -->
-        <header id="header">
-            <div id="logo">
-                <h2>
-                    Anurag Batra
-                </h2>
-                <h4>
-                     Developer / Tech Enthusiast 
-                </h4>
-            </div>
-        </header>
-        <!-- Header End -->
-        <!-- Main Tab Container -->
-        <div id="tab-container" class="tab-container">
-          <!-- Tab List -->
-            <ul class='etabs'>
-                <li class='tab' id="tab-about">
-                  <a href="#about"><i class="icon-user"></i><span> About Me</span></a>
-                </li>
-                <li class='tab'>
-                  <a href="#resume"><i class="icon-file-text"></i><span> Skills </span></a>
-                </li>
-                <li class='tab'>
-                  <a href="#portfolio"><i class="icon-heart"></i><span> Projects </span></a>
-                </li>
-                <li class='tab'>
-                  <a href="#contact"><i class="icon-envelope"></i><span>Contact</span></a>
-                </li>
-            </ul>
-          <!-- End Tab List -->
-            <div id="tab-data-wrap">
-              <!-- About Tab Data -->
-                <div id="about">
-                    <section class="clearfix">
-                        <div class="g2">
-                            <div class="photo">
-                                <img src="its.me.jpg" alt="Anurag Batra">
-                            </div>
-                            <div class="info">
-                                <h2>
-                                    Anurag Batra
-                                </h2>
-                                <h4>
-                                    Developer / Tech Enthusiast 
-                                </h4>
-                                <p>
-                                   I have a confession to make I am neither a rock star programmer Nor a hacker. I don't know what everyone thinks about me. No one ever called me a wizard.</p>
-<p>
-Still, I take pride in the fact that I am a good, solid programmer. One who works hard at his craft and really enjoys it, even without the fancy labels.
-</p>
-<h6>Just Works on the Principle of :</h6> 
-<b>#never_Stop Learning</b> <div class="break"></div>
+  <header class="top">
+    <a class="logo" href="#home" aria-label="Back to top"><span class="logo-cube" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span><span>anurag<b>@</b>home<b>:~$</b></span></a>
+    <nav class="links" aria-label="Primary">
+      <a href="#about">story</a>
+      <a href="#agent">brain</a>
+      <a href="#work">log</a>
+      <a href="#quests">quests</a>
+      <a href="#trophies">trophies</a>
+      <a href="#toolbox">toolbox</a>
+      <a href="#terminal">terminal</a>
+    </nav>
+    <div class="top-actions">
+      <button id="motion" class="chip" type="button" aria-pressed="false" title="Pause or resume animation">motion: on</button>
+      <a class="chip chip-solid" href="#hello">say hi</a>
+    </div>
+  </header>
 
- <pre class="item-box clearfix g2 contact-info" style = "background:#D3D3D3;">
-void main(){
-    while(1 < 2)
-    new_task();
-}
+  <nav class="dock" aria-label="Sections">
+    <a href="#home"><i aria-hidden="true">⌂</i>home</a>
+    <a href="#about"><i aria-hidden="true">☺</i>story</a>
+    <a href="#work"><i aria-hidden="true">⎇</i>log</a>
+    <a href="#quests"><i aria-hidden="true">✦</i>quests</a>
+    <a href="#terminal"><i aria-hidden="true">›_</i>term</a>
+    <a href="#hello"><i aria-hidden="true">♥</i>hi</a>
+  </nav>
 
-function new_task(){
-    start_new_learnig_task();
-    check();
-}
+  <main id="main">
 
-function check{
-While(succed() != 1 )
-    Try_again();
-    return 
-}
-</pre>
+    <!-- 0 · HERO -->
+    <section id="home" class="hero" data-shape="mind">
+      <div class="glyphs" aria-hidden="true">
+        <span data-speed="-0.45" style="--x:6%;--y:18%;--s:1.6rem">{ }</span>
+        <span data-speed="0.30" style="--x:46%;--y:12%;--s:.9rem">0x2A</span>
+        <span data-speed="-0.70" style="--x:88%;--y:22%;--s:2.4rem">λ</span>
+        <span data-speed="0.55" style="--x:72%;--y:82%;--s:1rem">git push</span>
+        <span data-speed="-0.25" style="--x:38%;--y:88%;--s:1.8rem">&lt;/&gt;</span>
+        <span data-speed="0.75" style="--x:93%;--y:62%;--s:1.2rem">∑</span>
+        <span data-speed="-0.55" style="--x:57%;--y:70%;--s:.85rem">while(curious)</span>
+      </div>
 
-
-
-                            </div>
-                        </div>
-                        <div class="g1">
-                            <div class="main-links sidebar">
-                                <ul>
-                                    <li>
-                                        <a href="#resume">View My Resume</a>
-                                    </li>
-                                    <li>
-                                        <a href="#portfolio">My Projects</a>
-                                    </li>
-                                    <li>
-                                        <a href="#contact">Hire me for your next project</a>
-                                    </li>
-                                    <li>
-                                        <a href="https://devlopersguide.com/">My Blog</a>
-                                    </li>
-                                </ul>
-                            </div>
-                        </div>
-                        <div class="break"></div>
-                        <div class="contact-info">
-                          <div class="g1">
-                            <div class="item-box clearfix">
-                              <i class="icon-envelope"></i>
-                              <div class="item-data">
-                                <h3><a href="mailto:anurag@devlopersguide.com">anurag@devlopers<br>guide.com</a></h3>
-                                <p>Email Address</p>
-                              </div>
-                            </div>
-                          </div>
-                          <div class="g1">
-                            <div class="item-box clearfix">
-                              <i class="icon-facebook"></i>
-                              <div class="item-data">
-                                <h3><a href="https://facebook.com/officialAnuragBatra">Official Anurag Batra</a></h3>
-                                <p>Facebook Profile</p>
-                              </div>
-                            </div>
-                          </div>
-                          <div class="g1">
-                            <div class="item-box clearfix">
-                              <i class="icon-github"></i>
-                              <div class="item-data">
-                                <h3><a href="https://github.com/DevelopedByAnurag">@DevelopedByAnurag</a></h3>
-                                <p>Github</p>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                    </section><!-- content -->
-                </div>
-              <!-- End About Tab Data -->
-              <!-- Resume Tab Data -->
-                <div id="resume">
-                    <section class="clearfix">
-                     <div class="g2">
-                        <div class="g2 contact-info">
-                            <div class="item-box clearfix">
-                              <i class="icon-file-text"></i>
-                              <div class="item-data">
-                                <h3><a href="https://devlopersguide.com/personal_dir/abcdefghi_cv/mine/Anurag Batra.pdf">Also a check my cv</a></h3>
-                              </div>
-                            </div>
-                          </div> <div class="break"></div>
-                      <h3>
-                                    Skills
-                                </h3>
-                                <h5>
-                                    Software/Tools
-                                </h5>
-                                <div class="meter emerald">
-                                    <span style="width: 65.3%"><span>Photoshop</span></span>
-                                </div>
-                                <div class="meter asbestos">
-                                    <span style="width: 78%"><span>Vegas Pro</span></span>
-                                </div>
-                                <div class="meter sunflower">
-                                    <span style="width: 80%"><span>Firebase</span></span>
-                                </div>
-                                <div class="meter pomengrate">
-                                    <span style="width: 93%"><span>Microsoft Office</span></span>
-                                </div>
-                                <div class="meter asbestos">
-                                    <span style="width: 65%"><span>Linux</span></span>
-                                </div>
-                                <div class="break"></div>
-                                <h5>
-                           <!-- 
-                            <h3>
-                                Work Experience
-                            </h3>
-                            
-                           <ul class="no-list work">
-                                <li>
-                                    <h5>
-                                        Freelance Web Designer
-                                    </h5><span class="label label-info">2009-2010</span>
-                                    <p>
-                                        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam sodales urna non odio egestas tempor. Nunc vel vehicula ante.
-                                    </p>
-                                </li>
-                                <li>
-                                    <h5>
-                                        Python Programmer
-                                    </h5><span class="label label-info">2010-2011</span>
-                                    <p>
-                                        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam sodales urna non odio egestas tempor. Nunc vel vehicula ante.
-                                    </p>
-                                </li>
-                            </ul>
-
-                            <h3>
-                                Education
-                            </h3>
-                            <ul class="no-list work">
-                                <li>
-                                    <h5>
-                                        NoUse School
-                                    </h5><span class="label label-success">2001-2002</span>
-                                    <p>
-                                        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam sodales urna non odio egestas tempor. Nunc vel vehicula ante.
-                                    </p>
-                                </li>
-                                <li>
-                                    <h5>
-                                        Super Useless College
-                                    </h5><span class="label label-warning">2002-2008</span>
-                                    <p>
-                                        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam sodales urna non odio egestas tempor. Nunc vel vehicula ante.
-                                    </p>
-                                </li>
-                            </ul>-->
-                        </div>
-                        <div class="g1">
-                            <div class="sidebar">
-                                
-                                    Design
-                                </h5>
-                                <div class="meter emerald">
-                                    <span style="width: 73.3%"><span>User Interface</span></span>
-                                </div>
-                                <div class="meter carrot">
-                                    <span style="width: 60%"><span>Typography</span></span>
-                                </div>
-                                <div class="meter wisteria">
-                                    <span style="width: 85%"><span>Web Applications</span></span>
-                                </div>
-                                <div class="break"></div>
-                                <h5>
-                                    Programming Language
-                                </h5>
-                                <div class="meter emerald">
-                                    <span style="width: 89.3%"><span>HTML/CSS</span></span>
-                                </div>
-                                <div class="meter carrot">
-                                    <span style="width: 95%"><span>PHP/MySql</span></span>
-                                </div>
-                                <div class="meter wisteria">
-                                    <span style="width: 75%"><span>jQuery/JavaScript</span></span>
-                                </div>
-                                <div class="meter sunflower">
-                                    <span style="width: 65%"><span>c/c++</span></span>
-                                </div>
-                                 <div class="meter sunflower">
-                                    <span style="width: 95%"><span>PHP</span></span>
-                                </div>
-                                <div class="meter asbestos">
-                                    <span style="width: 52%"><span>Python</span></span>
-                                </div>
-                            </div>
-                        </div>
-
-
-
-                        <div class="g2">
-                        	<h3>Hack The Box Rank</h3>
-<img src="https://www.hackthebox.eu/badge/image/51691" alt="Hack The Box">
-                        <h3>Hobbies</h3>
-                        <span class="label label-info">Competative Programming</span>
-                        <span class="label label-info">Exploring Others Code</span>
-                        <span class="label label-info">Solving CTF's</span>
-                        </div>
-                    </section>
-                </div>
-              <!-- End Resume Tab Data -->
-              <!-- Portfolio Tab Data -->
-                <div id="portfolio">
-                    <section class="clearfix">
-                        <div class="item-box clearfix g1 contact-info">
-                              <i class="icon-github"></i>
-                              <div class="item-data"> <a href="https://github.com/DevelopedByAnurag">@DevelopedByAnurag</a><p> To Check My Projects Visit</p> </div>
-                            
-                            </div> <div class="break"></div>
-                        <div class="container">
-
-                        <div class="g1"><div class="hover ehover2">
-                        <img class="img-responsive" src="https://raw.githubusercontent.com/DevelopedByAnurag/debkal/master/screenshot/1.png" alt="">
-                        <div class="overlay"><h2>Debian To Kali Convertor</h2>
-                        <a href="https://github.com/DevelopedByAnurag/debkal" target="_blank"><button class="info">Show code </button></a>
-                        </div></div></div>
-
-                        <div class="g1"><div class="hover ehover1">
-                        <img class="img-responsive" src="https://raw.githubusercontent.com/DevelopedByAnurag/Zombie-Kill/master/screenshots/1.png" alt="">
-                        <div class="overlay"><h2>A Basic Zombie Kill Game Python</h2>
-                        <a href="https://github.com/DevelopedByAnurag/Zombie-Kill" target="_blank"><button class="info">Show code </button></a>
-                        </div></div></div>
-
-
-                        <div class="g1"><div class="hover ehover3">
-                        <img class="img-responsive" src="images/chathub.jpg" alt="">
-                        <div class="overlay"><h2>Google Assistant Bot</h2>
-                        <a href=" " target="_blank"><button class="info">Try it !! </button></a>
-                        </div></div></div>
-
-                        <div class="break"></div>
-
-                        <div class="g1"><div class="hover ehover3">
-                        <img class="img-responsive" src="images/insta.jpg" alt="">
-                        <div class="overlay"><h2>Instagram Crawler And Analyser</h2>
-                        <a href="https://github.com/DevelopedByAnurag/insta-analyse" target="_blank"><button class="info">Show code </button></a>
-                        </div></div></div>
-
-
-                        <div class="g1"><div class="hover ehover4">
-                        <img class="img-responsive" src="images/opencv.jpg" alt="">
-                        <div class="overlay"><h2>Computer Vision - Face Detection</h2>
-                        <a href="https://github.com/DevelopedByAnurag/Face-recognition" target="_blank"><button class="info">Show code </button></a>
-                        </div></div></div>
-
-                        <div class="g1"><div class="hover ehover12">
-                        <img class="img-responsive" src="images/vnc.jpg" alt="">
-                        <div class="overlay"><h2>Virtual Network Computing Installation On Ubuntu</h2>
-                        <a href="https://github.com/DevelopedByAnurag/VNCSETUP" target="_blank"><button class="info">Show code </button></a>
-                        </div></div></div>
-
-
-                        <div class="break"></div>
-
-
-                        <div class="g1"><div class="hover ehover13">
-                        <img class="img-responsive" src="images/word.jpg" alt="">
-                        <div class="overlay"><h2>Automates Wordpress Installer Shell Script</h2>
-                        <a href="https://github.com/DevelopedByAnurag/Wordoinsta" target="_blank"><button class="info">Show code </button></a>
-                        </div></div></div>
-
-                        
-
-                        <div class="g1"><div class="hover ehover10">
-                        <img class="img-responsive" src="images/soon.jpg" alt="">
-                        <div class="overlay">
-                        <a href="https://github.com/DevelopedByAnurag" target="_blank"><button class="info">Vist Profile </button></a>
-                        <div class="icon-links contact-info">
-                        <a href="#"><i class="icon-twitter"></i></a>
-                        <a href="#"><i class="icon-facebook"></i></a>
-                        <a href="#"><i class="icon-instagram"></i></a>
-
-                    </div>
-
-                        </div></div></div>
-                    </div>
-                    </section>
-                </div>
-              <!-- End Portfolio Data -->
-              <!-- Contact Tab Data -->
-                <div id="contact">
-                    <section class="clearfix">
-                       <div class="g1">
-                         <div class="sny-icon-box">
-                           <div class="sny-icon">
-                              <i class="icon-globe"></i>
-                            </div>
-                            <div class="sny-icon-content">
-                              <h4>My Address</h4>
-                              <p>New Delhi, India</p>
-                            </div>
-                         </div>
-                       </div>
-                       <div class="g1">
-                         <div class="sny-icon-box">
-                           <div class="sny-icon">
-                              <i class="icon-phone"></i>
-                            </div>
-                            <div class="sny-icon-content">
-                              <h4>E-mail</h4>
-                              <p>anuragbatra199@gmail.com</p>
-                            </div>
-                         </div>
-                       </div>
-                       <div class="g1">
-                         <div class="sny-icon-box">
-                           <div class="sny-icon">
-                              <i class="icon-user"></i>
-                            </div>
-                            <div class="sny-icon-content">
-                              <h4>About Me</h4>
-                              <p>I love to work, so don't be shy, i am just an email away.</p>
-                            </div>
-                         </div>
-                       </div>
-                       <div class="break"></div>
-                       
-                    </section>
-                </div>
-              <!-- End Contact Data -->
-            </div>
+      <div class="hero-copy" data-speed="0.18">
+        <p class="eyebrow"><span class="pulse" aria-hidden="true"></span>Delhi, India · <span id="clock">IST</span></p>
+        <h1 class="name"><span class="hi">Hi, I’m</span><span class="big" data-depth="1">Anurag</span><span class="big outline" data-depth="1.6">Batra</span></h1>
+        <p class="role">I’m an <b>Agentic AI Engineer</b> (SDE-3) at <b>Okta</b>.<br>I build <span id="rotator" class="rotator">agents that pick the right skill</span><span class="caret" aria-hidden="true"></span></p>
+        <div class="cta">
+          <a class="btn btn-solid magnetic" href="#about">Take the tour <span aria-hidden="true">↓</span></a>
+          <a class="btn magnetic" href="https://github.com/DevelopedByAnurag" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+          <button class="btn btn-ghost" id="tilt-btn" type="button" hidden>Tilt to look around</button>
         </div>
-        <!-- End Tab Container -->
-        <footer> <p> Just a Programmer who Loves To Code and Love to Program. Visit my Blog at  <a href="https://myedukit.com/">myedukit </a>  :) </p> </footer>
-    </div><!-- #main -->
-</div><!-- #main-container -->
-<script type="text/javascript">document.addEventListener('contextmenu', event => event.preventDefault());</script>
+      </div>
+
+      <p class="note note-hero" aria-hidden="true"><span id="spin-hint">drag me around — then tap!</span> <svg viewBox="0 0 90 60"><path d="M85 8C55 0 20 14 12 48"/><path d="M4 36l8 14 12-9"/></svg></p>
+      <a class="scroll-cue" href="#about" aria-label="Scroll to my story"><span></span>scroll</a>
+    </section>
+
+    <div class="ticker" aria-hidden="true"><div class="ticker-track" data-ticker>multi-agent systems ✦ semantic routing ✦ enterprise RAG ✦ PII guardrails ✦ tool calling ✦ LangGraph ✦ pgvector ✦ Python ✦ Go ✦ </div></div>
+
+    <!-- 1 · STORY -->
+    <section id="about" class="section" data-shape="helix">
+      <p class="mega" data-drift="-0.22" aria-hidden="true">HELLO, HUMAN</p>
+      <header class="head reveal">
+        <p class="kicker">01 / the story</p>
+        <h2>I like making machines <em>do useful things</em>.</h2>
+      </header>
+
+      <div class="story">
+        <div class="story-text">
+          <p class="reveal lead">It started with weekend experiments: a car I could steer from my phone, a Harry Potter invisibility cloak made with OpenCV, and a shell script that turns Debian into Kali.</p>
+          <p class="reveal">Then came Jarvis (yes, <em>that</em> kind of Jarvis), a smart-irrigation system that won the Smart India Hackathon, and almost four years at SAP Labs across computer vision, developer tools and AI platforms.</p>
+          <p class="reveal">Today I work on multi-agent systems at Okta. I care about what happens around the clever part: <mark>the data, the interfaces, the failure paths, and whether another engineer can make sense of it six months later.</mark></p>
+          <p class="note note-inline reveal" aria-hidden="true">↑ this is the bit I’d underline twice</p>
+        </div>
+
+        <div class="stats">
+          <div class="reveal"><div class="stat tilt"><b data-count="6" data-suffix="+">6+</b><span>years building production software</span></div></div>
+          <div class="reveal"><div class="stat tilt"><b data-count="2">2</b><span>patents filed in India (smart agriculture)</span></div></div>
+          <div class="reveal"><div class="stat tilt"><b data-count="1">1</b><span>research publication with Springer</span></div></div>
+          <div class="reveal"><div class="stat tilt"><b data-count="24" data-repos>24</b><span>public repositories on GitHub</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2 · BRAIN (pinned 3D stack) -->
+    <section id="agent" class="pinned" data-shape="graph">
+      <div class="pin">
+        <header class="head">
+          <p class="kicker">02 / how I think</p>
+          <h2>Peel an agent <em>open</em>.</h2>
+        </header>
+        <div class="pin-body">
+          <div class="stage" aria-hidden="true">
+            <div class="stack" id="stack">
+              <div class="plate" style="--i:4;--c:var(--coral)"><span>01 · ASK</span></div>
+              <div class="plate" style="--i:3;--c:var(--amber)"><span>02 · GUARD</span></div>
+              <div class="plate" style="--i:2;--c:var(--lime)"><span>03 · ROUTE</span></div>
+              <div class="plate" style="--i:1;--c:var(--cyan)"><span>04 · ACT</span></div>
+              <div class="plate" style="--i:0;--c:var(--violet)"><span>05 · CHECK</span></div>
+              <div class="beam"><i></i></div>
+            </div>
+          </div>
+          <ol class="steps" id="steps">
+            <li class="step on" style="--c:var(--coral)"><h3><small>01</small> Ask</h3><p>A person asks for something, usually in a hurry and never quite in the words you planned for. That’s the job.</p></li>
+            <li class="step" style="--c:var(--amber)"><h3><small>02</small> Guard</h3><p>Sensitive data gets masked <em>before</em> a model sees it. At Okta I built that layer with Microsoft Presidio and spaCy.</p></li>
+            <li class="step" style="--c:var(--lime)"><h3><small>03</small> Route</h3><p>Embedding search over pgvector and OpenSearch discovers the right skill, then routes the request to it.</p></li>
+            <li class="step" style="--c:var(--cyan)"><h3><small>04</small> Act</h3><p>LangGraph agents run tools across multi-step workflows, with state that persists and boundaries that hold.</p></li>
+            <li class="step" style="--c:var(--violet)"><h3><small>05</small> Check</h3><p>Evaluate the whole workflow, not only the final answer. If it isn’t sure, it should say so.</p></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2b · PLAYGROUND -->
+    <section id="play" class="section" data-shape="graph">
+      <header class="head reveal">
+        <p class="kicker">your turn</p>
+        <h2>Send my tiny agent <em>a request</em>.</h2>
+        <p class="sub">A toy version of the pipeline above. It runs entirely in your browser and sends nothing anywhere. The real one is considerably smarter than a few regexes.</p>
+      </header>
+      <div class="reveal">
+        <div class="console glass">
+          <form id="agent-form" class="console-in">
+            <label for="agent-input">Ask something. Include a fake email or phone number and watch it vanish.</label>
+            <textarea id="agent-input" rows="3" maxlength="280" spellcheck="false">Reset the password for sam@example.com and call +91 90000 00000 when it is done</textarea>
+            <div class="examples" role="group" aria-label="Example requests">
+              <button type="button" data-ex="Find the travel reimbursement policy document">find a policy</button>
+              <button type="button" data-ex="Create a ticket: the staging deploy pipeline is failing since 9am">file a ticket</button>
+              <button type="button" data-ex="Show error logs and latency for server 10.0.0.12">debug a server</button>
+              <button type="button" data-ex="Please make me a sandwich">make a sandwich</button>
+            </div>
+            <button class="btn btn-solid" type="submit">Run the agent ▶</button>
+          </form>
+          <div class="console-out" aria-live="polite">
+            <div class="out-block"><h4>what the model would see</h4><p id="agent-masked" class="masked">—</p></div>
+            <div class="out-block"><h4>skill match (trigram similarity)</h4><ul id="agent-scores" class="scores"></ul></div>
+            <div class="out-block"><h4>trace</h4><ol id="agent-trace" class="trace"><li>waiting for a request…</li></ol></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 · WORK LOG -->
+    <section id="work" class="section" data-shape="tunnel">
+      <p class="mega" data-drift="0.2" aria-hidden="true">GIT LOG --CAREER</p>
+      <header class="head reveal">
+        <p class="kicker">03 / the log</p>
+        <h2>Where I’ve <em>shipped</em>.</h2>
+      </header>
+      <ol class="log">
+        <li class="reveal"><article class="commit tilt" style="--c:var(--lime)">
+          <p class="hash">HEAD → main · Mar 2026 – now</p>
+          <h3>Software Development Engineer 3</h3><p class="org">Okta · TDI GenAI</p>
+          <ul><li>Architected a skill-based agent orchestrator with embedding search for skill discovery, semantic routing and tool execution.</li><li>Designed and scaled production multi-agent systems on LangGraph: orchestration standards, state persistence, agent-to-agent protocols.</li></ul>
+          <p class="tags"><span>LangGraph</span><span>pgvector</span><span>OpenSearch</span></p>
+        </article></li>
+        <li class="reveal"><article class="commit tilt" style="--c:var(--cyan)">
+          <p class="hash">7c1e9a · Jul 2024 – Mar 2026</p>
+          <h3>Software Development Engineer 2</h3><p class="org">Okta · TDI GenAI</p>
+          <ul><li>Built RAG pipelines, Slack bots and enterprise data retrievers on OpenAI and Amazon Kendra.</li><li>Built a production PII masking engine with Presidio and spaCy, plus automated agent evaluation.</li><li>Event-driven backends and infrastructure with AWS SQS and Terraform.</li></ul>
+          <p class="tags"><span>RAG</span><span>Kendra</span><span>Presidio</span><span>SQS</span><span>Terraform</span></p>
+        </article></li>
+        <li class="reveal"><article class="commit tilt" style="--c:var(--violet)">
+          <p class="hash">b40d2f · Aug 2022 – Jun 2024</p>
+          <h3>AI Workbench / SAP AI Core</h3><p class="org">SAP Labs India · Scholar</p>
+          <ul><li>Trained, deployed and monitored models end to end on SAP AI Core.</li><li>Built Business Application Studio and VS Code extensions for AI Core workflows.</li><li>Contributed to an LLM proxy serving GPT-3/3.5/4, Aleph Alpha and Falcon, used across Hack2Build and TechEd.</li></ul>
+          <p class="tags"><span>LLMs</span><span>LangChain</span><span>VS Code</span></p>
+        </article></li>
+        <li class="reveal"><article class="commit tilt" style="--c:var(--amber)">
+          <p class="hash">3fa881 · May 2021 – Aug 2022</p>
+          <h3>Ariba DevOps Tools</h3><p class="org">SAP Labs India · Scholar</p>
+          <ul><li>Internal developer tooling and CI/CD for Ariba engineering teams.</li><li>Helped build a monitoring dashboard end to end, pulling from Dynatrace, Jira and ELK.</li></ul>
+          <p class="tags"><span>React</span><span>Angular</span><span>FastAPI</span><span>CrateDB</span></p>
+        </article></li>
+        <li class="reveal"><article class="commit tilt" style="--c:var(--coral)">
+          <p class="hash">init · Sep 2020 – Apr 2021</p>
+          <h3>AI Foundation / Front Runner</h3><p class="org">SAP Labs India · Scholar</p>
+          <ul><li>Computer-vision pipelines for mask detection and social distancing.</li><li>Served them through Flask APIs with multi-threaded RabbitMQ and SAP HANA pipelines.</li></ul>
+          <p class="tags"><span>YOLO</span><span>DeepSORT</span><span>ONNX</span><span>RabbitMQ</span></p>
+        </article></li>
+      </ol>
+      <div class="school">
+        <div class="reveal"><p><b>M.Tech, Computer Software Engineering</b>BITS Pilani · 2020 – 2024</p></div>
+        <div class="reveal"><p><b>BCA, Computer Science / AI</b>IITM, Delhi · 2017 – 2020</p></div>
+        <div class="reveal"><p><b>High school, Commerce</b>CFS, Delhi · 2015 – 2017 <i>(plot twist)</i></p></div>
+      </div>
+    </section>
+
+    <!-- 4 · SIDE QUESTS -->
+    <section id="quests" class="section" data-shape="cube">
+      <p class="mega" data-drift="-0.24" aria-hidden="true">SIDE QUESTS</p>
+      <header class="head reveal">
+        <p class="kicker">04 / side quests</p>
+        <h2>Things I built because <em>why not?</em></h2>
+        <p class="sub">All public on GitHub. Poke the pictures, they’re alive.</p>
+      </header>
+      <div class="quests" id="quest-list">
+        <div class="reveal"><a class="quest tilt" href="https://github.com/DevelopedByAnurag/Datscan" target="_blank" rel="noopener">
+          <canvas data-art="datscan" aria-hidden="true"></canvas>
+          <div class="quest-body"><h3>DatScan <span class="stars" data-repo="Datscan">★ 14</span></h3><p>An open-source, modular platform for everyday data-science workflows.</p><p class="tags"><span>Python</span><span>data science</span></p></div></a></div>
+        <div class="reveal"><a class="quest tilt" href="https://github.com/DevelopedByAnurag/debkal" target="_blank" rel="noopener">
+          <canvas data-art="debkal" aria-hidden="true"></canvas>
+          <div class="quest-body"><h3>debkal <span class="stars" data-repo="debkal">★ 8</span></h3><p>One script that turns a Debian-based OS into Kali Linux.</p><p class="tags"><span>Shell</span><span>Linux</span></p></div></a></div>
+        <div class="reveal"><a class="quest tilt" href="https://github.com/DevelopedByAnurag/Harry-potter-cloth" target="_blank" rel="noopener">
+          <canvas data-art="cloak" aria-hidden="true"></canvas>
+          <div class="quest-body"><h3>Invisibility Cloak <span class="stars" data-repo="Harry-potter-cloth"></span></h3><p>The Harry Potter cloak, recreated with a camera and OpenCV. Move over the picture.</p><p class="tags"><span>Python</span><span>OpenCV</span></p></div></a></div>
+        <div class="reveal"><a class="quest tilt" href="https://github.com/DevelopedByAnurag/Jarvis" target="_blank" rel="noopener">
+          <canvas data-art="jarvis" aria-hidden="true"></canvas>
+          <div class="quest-body"><h3>Jarvis <span class="stars" data-repo="Jarvis">★ 1</span></h3><p>A voice and gesture assistant, inspired by a certain man in an iron suit.</p><p class="tags"><span>NMT</span><span>speech</span></p></div></a></div>
+        <div class="reveal"><a class="quest tilt" href="https://github.com/DevelopedByAnurag/Vision" target="_blank" rel="noopener">
+          <canvas data-art="vision" aria-hidden="true"></canvas>
+          <div class="quest-body"><h3>Vision <span class="stars" data-repo="Vision"></span></h3><p>Control your computer with hand gestures. No mouse required.</p><p class="tags"><span>computer vision</span><span>gestures</span></p></div></a></div>
+        <div class="reveal"><a class="quest tilt" href="https://github.com/DevelopedByAnurag/arduino-bluetooth-car" target="_blank" rel="noopener">
+          <canvas data-art="car" aria-hidden="true"></canvas>
+          <div class="quest-body"><h3>Bluetooth Car <span class="stars" data-repo="arduino-bluetooth-car">★ 3</span></h3><p>An Arduino car with an HC-05 module, driven from a phone. Won an IoT competition.</p><p class="tags"><span>C++</span><span>Arduino</span></p></div></a></div>
+        <div class="reveal"><a class="quest tilt" href="https://github.com/DevelopedByAnurag/Zombie-Kill" target="_blank" rel="noopener">
+          <canvas data-art="zombie" aria-hidden="true"></canvas>
+          <div class="quest-body"><h3>Zombie Kill <span class="stars" data-repo="Zombie-Kill">★ 2</span></h3><p>A little Pygame shooter. The zombies had it coming.</p><p class="tags"><span>Python</span><span>Pygame</span></p></div></a></div>
+        <div class="reveal"><a class="quest tilt" href="https://github.com/DevelopedByAnurag/VNCSETUP" target="_blank" rel="noopener">
+          <canvas data-art="vnc" aria-hidden="true"></canvas>
+          <div class="quest-body"><h3>VNC Setup <span class="stars" data-repo="VNCSETUP">★ 2</span></h3><p>Remote desktop on any Debian-based box, without the yak shaving.</p><p class="tags"><span>Shell</span><span>VNC</span></p></div></a></div>
+      </div>
+      <p class="swipe-hint" aria-hidden="true">← swipe →</p>
+    </section>
+
+    <!-- 5 · TROPHIES -->
+    <section id="trophies" class="section" data-shape="knot">
+      <header class="head reveal">
+        <p class="kicker">05 / trophy shelf</p>
+        <h2>Shiny things, <em>earned</em>.</h2>
+        <p class="sub">Tap a card to flip it.</p>
+      </header>
+      <div class="trophies">
+        <div class="reveal"><button type="button" class="flip" style="--c:var(--amber)" aria-pressed="false"><span class="face front"><i aria-hidden="true">🏆</i><b>Smart India Hackathon</b><small>Winner</small></span><span class="face back">Won the Government of India’s nationwide hackathon with a smart-agriculture irrigation system.</span></button></div>
+        <div class="reveal"><button type="button" class="flip" style="--c:var(--lime)" aria-pressed="false"><span class="face front"><i aria-hidden="true">🌱</i><b>2 Patents Filed</b><small>Smart agriculture</small></span><span class="face back">Filed in India for AI-assisted smart agriculture and automated precision irrigation.</span></button></div>
+        <div class="reveal"><button type="button" class="flip" style="--c:var(--cyan)" aria-pressed="false"><span class="face front"><i aria-hidden="true">📄</i><b>Springer Publication</b><small>2019</small></span><span class="face back">“Connecting People Through Virtual Assistant on Google Assistant”</span></button></div>
+        <div class="reveal"><button type="button" class="flip" style="--c:var(--coral)" aria-pressed="false"><span class="face front"><i aria-hidden="true">☁️</i><b>AWS Machine Learning</b><small>Specialty certification</small></span><span class="face back">AWS Certified Machine Learning — Specialty: ML architecture, deployment and optimisation.</span></button></div>
+        <div class="reveal"><button type="button" class="flip" style="--c:var(--violet)" aria-pressed="false"><span class="face front"><i aria-hidden="true">🧠</i><b>Microsoft Certified</b><small>AI-900 · DP-100</small></span><span class="face back">Azure AI Fundamentals and Azure Data Scientist Associate.</span></button></div>
+        <div class="reveal"><button type="button" class="flip" style="--c:var(--amber)" aria-pressed="false"><span class="face front"><i aria-hidden="true">🎯</i><b>Top 250</b><small>Microsoft AI Challenge 2018</small></span><span class="face back">Ranked among the top 250 national participants.</span></button></div>
+        <div class="reveal"><button type="button" class="flip" style="--c:var(--cyan)" aria-pressed="false"><span class="face front"><i aria-hidden="true">🤝</i><b>Community</b><small>Microsoft Student Partner</small></span><span class="face back">Microsoft Student Partner, and active in Google developer community events and workshops.</span></button></div>
+        <div class="reveal"><button type="button" class="flip" style="--c:var(--lime)" aria-pressed="false"><span class="face front"><i aria-hidden="true">🕸️</i><b>Deep Learning</b><small>DeepLearning.AI</small></span><span class="face back">Neural Networks and Deep Learning, via Coursera.</span></button></div>
+      </div>
+    </section>
+
+    <!-- 6 · TOOLBOX -->
+    <section id="toolbox" class="section" data-shape="galaxy">
+      <p class="mega" data-drift="0.22" aria-hidden="true">TOOLBOX</p>
+      <header class="head reveal">
+        <p class="kicker">06 / toolbox</p>
+        <h2>A small <em>universe</em> of tools.</h2>
+        <p class="sub">Spin it. Tap anything to see where I’ve used it.</p>
+      </header>
+      <div class="toolbox">
+        <div class="filters" id="filters" role="group" aria-label="Filter tools">
+          <button type="button" data-f="all" aria-pressed="true">everything</button>
+          <button type="button" data-f="ai" aria-pressed="false">AI &amp; agents</button>
+          <button type="button" data-f="lang" aria-pressed="false">languages</button>
+          <button type="button" data-f="cloud" aria-pressed="false">cloud &amp; ops</button>
+          <button type="button" data-f="build" aria-pressed="false">frameworks &amp; data</button>
+        </div>
+        <div class="globe" id="globe"></div>
+        <p class="globe-info glass" id="globe-info" aria-live="polite"><b>Pick a tool</b>The story behind it shows up here.</p>
+      </div>
+    </section>
+
+    <!-- 7 · TERMINAL -->
+    <section id="terminal" class="section" data-shape="wave">
+      <header class="head reveal">
+        <p class="kicker">07 / terminal</p>
+        <h2>Prefer a <em>prompt?</em></h2>
+        <p class="sub">There are secrets in here. Start with <code>help</code>.</p>
+      </header>
+      <div class="reveal">
+        <div class="term">
+          <div class="term-bar"><i></i><i></i><i></i><span>guest@anurag — zsh</span></div>
+          <div class="term-out" id="term-out" role="log" aria-live="polite"></div>
+          <form class="term-form" id="term-form">
+            <label for="term-in"><span aria-hidden="true">➜ ~</span><span class="sr">Terminal command</span></label>
+            <input id="term-in" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="type help">
+          </form>
+          <div class="term-chips" id="term-chips" role="group" aria-label="Quick commands">
+            <button type="button">help</button><button type="button">whoami</button><button type="button">quests</button><button type="button">shape heart</button><button type="button">coffee</button><button type="button">sudo hire anurag</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8 · HELLO -->
+    <section id="hello" class="hello" data-shape="hi">
+      <div class="hello-card reveal">
+        <p class="kicker">08 / last one, promise</p>
+        <h2>Let’s <em>talk</em>.</h2>
+        <p>Agents, retrieval, guardrails, a hackathon idea, or why your Arduino car only turns left. I’m happy to hear it.</p>
+        <div class="cta">
+          <a class="btn btn-solid magnetic" href="https://www.linkedin.com/in/anuragbatra1999/" target="_blank" rel="noopener">Message me on LinkedIn ↗</a>
+          <a class="btn magnetic" href="https://github.com/DevelopedByAnurag" target="_blank" rel="noopener">Follow on GitHub ↗</a>
+        </div>
+      </div>
+      <footer class="foot">
+        <span>© <span id="year">2026</span> Anurag Batra</span>
+        <span>Hand-rolled WebGL · zero libraries</span>
+        <a href="#home">back to top ↑</a>
+      </footer>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/core.js"></script>
+  <script src="js/scene.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/art.js"></script>
+  <script src="js/play.js"></script>
+  <script>AB.start();</script>
 </body>
 </html>
