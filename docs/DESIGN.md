@@ -43,6 +43,7 @@ a score below the threshold produces a refusal to guess. The page says so.
 
 ## Not covered
 
-No automated linting or visual regression tests. Layout was checked by hand in
-Chrome at phone, tablet and desktop sizes. Safari, Firefox and physical devices
-have not been tested.
+No automated linting or visual regression tests. Layout was checked in Chrome
+and in the WebKit engine at phone, tablet and desktop sizes. WebKit's headless
+screenshots do not draw 3D transforms, so the 3D effects still need a check in
+real Safari. Firefox and physical devices have not been tested.

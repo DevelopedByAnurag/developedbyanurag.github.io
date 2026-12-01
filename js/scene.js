@@ -17,12 +17,25 @@
   /* ---------- shapes: each returns N points in roughly a unit-radius volume ---------- */
   function build(n, fn) {
     var out = new Float32Array(n * 3);
-    var r = rng(1999);
+    var r = rng(1999), order = shuffled(n);
     for (var i = 0; i < n; i++) {
-      var p = fn(i, i / n, r);
-      out[i * 3] = p[0]; out[i * 3 + 1] = p[1]; out[i * 3 + 2] = p[2];
+      var p = fn(i, i / n, r), at = order[i] * 3;
+      out[at] = p[0]; out[at + 1] = p[1]; out[at + 2] = p[2];
     }
     return out;
+  }
+
+  /* Store points in a fixed random order, so that drawing only the first part
+     (which slow devices do) thins a shape evenly instead of cutting pieces off. */
+  var orders = {};
+  function shuffled(n) {
+    if (!orders[n]) {
+      var r = rng(7919), list = [], i, j, swap;
+      for (i = 0; i < n; i++) list.push(i);
+      for (i = n - 1; i > 0; i--) { j = (r() * (i + 1)) | 0; swap = list[i]; list[i] = list[j]; list[j] = swap; }
+      orders[n] = list;
+    }
+    return orders[n];
   }
 
   function onSphere(r, radius) {
@@ -247,12 +260,14 @@
 
   function init() {
     var canvas = AB.$("#gl");
+    var held = null, centre = 0; /* the summoned shape, and how far it has moved to centre stage */
     var gl = canvas.getContext("webgl", { alpha: true, antialias: false, depth: false, powerPreference: "high-performance" });
     var api = (AB.scene = { ok: false, override: null, party: 0, focus: 0, burst: function () {}, names: Object.keys(shapes) });
     /* force a shape, and float it in front of the page for a moment like a hologram */
     api.show = function (name) {
       api.override = name;
       api.focus = name && AB.motion ? 3.5 : 0;
+      if (name) held = name;
       document.documentElement.classList.toggle("hologram", api.focus > 0);
     };
     if (!gl) { document.documentElement.classList.add("no-gl"); return; }
@@ -409,7 +424,10 @@
       drag.pitch = AB.clamp(drag.pitch, -1, 1);
 
       var A = looks[from], B = looks[to];
-      var wide = AB.view.w >= 900 || AB.view.w > AB.view.h * 1.5;
+      var w = AB.view.w, h = AB.view.h;
+      /* wide: room to put shapes beside the text. Portrait tablets stack them instead. */
+      var wide = (w >= 900 && (w > 1100 || w >= h)) || w > h * 1.5;
+      var roomy = wide && w >= 900, short = wide && h <= 520;
       var aspect = canvas.width / Math.max(1, canvas.height);
       var fit = Math.min(1, aspect * 1.25);
       var px = AB.motion ? AB.pointer.sx : 0, py = AB.motion ? AB.pointer.sy : 0;
@@ -419,13 +437,19 @@
       rotation(angle(B), B.tilt - py * 0.18 + drag.pitch, rotB);
 
       var m = AB.smooth(mixNow);
-      var alpha = AB.lerp(wide ? A.a : A.ma, wide ? B.a : B.ma, m);
+      /* behind single-column text, everything but the hero object stays faint */
+      function opacity(name) {
+        if (name === "hi" && !wide && h <= 720) return 0.26; /* no spare room: sit quietly behind the words */
+        return (name === "mind" ? wide : roomy) ? looks[name].a : looks[name].ma;
+      }
+      var alpha = AB.lerp(opacity(from), opacity(to), m);
       var centred = api.override && api.focus > 0;
+      centre += ((centred ? 1 : 0) - centre) * (AB.motion ? 1 - Math.pow(0.004, dt) : 1);
       if (api.focus > 0) {
         api.focus -= dt;
         if (api.focus <= 0) document.documentElement.classList.remove("hologram");
       }
-      if (centred) alpha = 0.95;
+      alpha = AB.lerp(alpha, 0.95, centre);
       var hue = api.party > 0 ? time * 2.4 : 0;
       if (api.party > 0) { api.party -= dt; alpha = Math.max(alpha, 0.9); }
       function colour(i, k) {
@@ -460,11 +484,18 @@
       gl.uniform1f(u.uAspect, aspect);
       gl.uniform1f(u.uIntro, intro);
       gl.uniform1f(u.uSize, dpr * (small ? 1.55 : 1.75) * AB.clamp(AB.view.h / 850, 0.8, 1.4));
-      gl.uniform1f(u.uScaleA, (wide ? A.s : A.ms) * fit);
-      gl.uniform1f(u.uScaleB, (wide ? B.s : B.ms) * fit);
-      gl.uniform2f(u.uOffA, wide ? A.x : A.mx, (wide ? A.y : A.my) + lift(from));
-      if (centred) gl.uniform2f(u.uOffB, 0, 0);
-      else gl.uniform2f(u.uOffB, wide ? B.x : B.mx, (wide ? B.y : B.my) + lift(to));
+      /* where each shape sits. On short landscape screens "hi" moves beside the text. */
+      function place(name) {
+        var L = looks[name], beside = short && name === "hi";
+        var x = beside ? 0.55 : wide ? L.x : L.mx, y = beside ? 0 : (wide ? L.y : L.my) + lift(name);
+        var c = name === held ? centre : 0;
+        return { x: AB.lerp(x, 0, c), y: AB.lerp(y, 0, c), s: (beside ? 0.6 : wide ? L.s : L.ms) * fit };
+      }
+      var pa = place(from), pb = place(to);
+      gl.uniform1f(u.uScaleA, pa.s);
+      gl.uniform1f(u.uScaleB, pb.s);
+      gl.uniform2f(u.uOffA, pa.x, pa.y);
+      gl.uniform2f(u.uOffB, pb.x, pb.y);
       gl.uniformMatrix3fv(u.uRotA, false, rotA);
       gl.uniformMatrix3fv(u.uRotB, false, rotB);
       gl.uniform2f(u.uPointer, AB.pointer.sx, AB.pointer.sy);

@@ -9,7 +9,8 @@
     ["AWS_KEY", /\bAKIA[0-9A-Z]{16}\b/g],
     ["CARD", /\b(?:\d[ -]?){15}\d\b/g],
     ["IP", /\b(?:(?:25[0-5]|2[0-4]\d|1?\d?\d)\.){3}(?:25[0-5]|2[0-4]\d|1?\d?\d)\b/g],
-    ["PHONE", /(?:\+\d{1,3}[ -]?)?\b\d{5}[ -]?\d{5}\b|(?:\+\d{1,3}[ -]?)?\b\d{3}[ -]\d{3}[ -]\d{4}\b/g]
+    /* with a country code the digits may be run together: +919000000000 */
+    ["PHONE", /\+\d{1,3}[ -]?\d{5}[ -]?\d{5}\b|\b\d{5}[ -]?\d{5}\b|(?:\+\d{1,3}[ -]?)?\b\d{3}[ -]\d{3}[ -]\d{4}\b/g]
   ];
 
   function mask(input) {
@@ -139,20 +140,23 @@
       b.style.setProperty("--c", COLOURS[tool[1]]);
       box.append(b);
       var node = { el: b, f: tool[1], x: Math.cos(i * 2.399963) * s, y: y, z: Math.sin(i * 2.399963) * s };
-      b.addEventListener("click", function () {
-        if (moved > 8) return;
+      b.addEventListener("click", function (e) {
+        if (e.detail !== 0 && moved > 8) return; /* ignore the end of a drag, never a key press */
         nodes.forEach(function (n) { n.el.classList.toggle("picked", n === node); });
         info.replaceChildren(el("b", "", tool[0]), document.createTextNode(tool[2]));
         info.style.setProperty("--c", COLOURS[tool[1]]);
       });
       b.addEventListener("focus", function () {
         if (!b.matches(":focus-visible")) return;
+        keyboard = true;
         targetYaw = Math.atan2(-node.x, node.z);
         targetPitch = Math.asin(AB.clamp(node.y, -0.9, 0.9));
       });
+      b.addEventListener("blur", function () { keyboard = false; });
       return node;
     });
 
+    var keyboard = false; /* true while a tool holds visible keyboard focus */
     var yaw = 0, pitch = -0.25, vy = 0.12, vp = 0, down = false, px = 0, py = 0, moved = 0, rx = 0, ry = 0, seen = true, targetYaw = null, targetPitch = null, dirty = true;
     box.addEventListener("pointerdown", function (e) { down = true; moved = 0; px = e.clientX; py = e.clientY; targetYaw = null; });
     window.addEventListener("pointermove", function (e) {
@@ -192,7 +196,7 @@
         dirty = true;
         if (Math.abs(d) < 0.01) targetYaw = null;
       } else if (AB.motion && !down) {
-        var idle = hover || box.contains(document.activeElement) ? 0 : 9;
+        var idle = hover || keyboard ? 0 : 9;
         vy += (idle - vy) * Math.min(1, dt * 1.8); vp *= Math.pow(0.1, dt);
         yaw += vy * dt * 0.016; pitch = AB.clamp(pitch + vp * dt * 0.012, -1.2, 1.2);
         dirty = true;
@@ -225,7 +229,7 @@
   function terminal() {
     var out = AB.$("#term-out"), form = AB.$("#term-form"), input = AB.$("#term-in");
     if (!out) return;
-    var history = [], at = 0;
+    var history = [], at = 0, hiTimer = 0;
     var sections = ["home", "about", "agent", "play", "work", "quests", "trophies", "toolbox", "terminal", "hello"];
 
     function print(text, cls) {
@@ -263,6 +267,7 @@
       shape: ["morph the particles", function (a) {
         var names = AB.scene && AB.scene.ok ? AB.scene.names : [];
         if (!names.length) { print("3D isn’t available on this device.", "err"); return; }
+        window.clearTimeout(hiTimer);
         if (a === "auto") { AB.scene.show(null); print("shape follows your scroll again."); return; }
         if (names.indexOf(a) < 0) { print("shapes: " + names.join(" ") + " auto", "err"); return; }
         AB.scene.show(a); print("morphing into " + a + ". (shape auto to undo)", "ok");
@@ -282,7 +287,7 @@
         document.documentElement.classList.add("cloaked");
         window.setTimeout(function () { document.documentElement.classList.remove("cloaked"); AB.toast("Mischief managed."); }, 3500);
       }],
-      hi: ["", function () { print("hey there 👋 good to have you here."); if (AB.scene && AB.scene.ok) { AB.scene.show("heart"); window.setTimeout(function () { if (AB.scene.override === "heart") AB.scene.show(null); }, 3500); } }],
+      hi: ["", function () { print("hey there 👋 good to have you here."); if (AB.scene && AB.scene.ok) { window.clearTimeout(hiTimer); AB.scene.show("heart"); hiTimer = window.setTimeout(function () { AB.scene.show(null); }, 3500); } }],
       exit: ["", function () { print("there is no escape, only `goto home`.", "dim"); }]
     };
 
@@ -302,9 +307,11 @@
         e.preventDefault();
         at = AB.clamp(at + (e.key === "ArrowUp" ? -1 : 1), 0, history.length);
         input.value = history[at] || "";
-      } else if (e.key === "Tab" && input.value.trim() && !e.shiftKey) {
-        var hit = Object.keys(commands).filter(function (k) { return commands[k][0] && k.indexOf(input.value.trim()) === 0; });
-        if (hit.length && hit[0] !== input.value) { e.preventDefault(); input.value = hit[0] + " "; }
+      } else if (e.key === "Tab" && input.value && !e.shiftKey) {
+        /* complete only a partial word; otherwise Tab must move focus as usual */
+        var typed = input.value;
+        var hit = Object.keys(commands).filter(function (k) { return commands[k][0] && k !== typed && k.indexOf(typed) === 0; });
+        if (hit.length) { e.preventDefault(); input.value = hit[0] + " "; }
       }
     });
     AB.$$("#term-chips button").forEach(function (b) { b.addEventListener("click", function () { exec(b.textContent); }); });
@@ -316,7 +323,7 @@
   function eggs() {
     var code = ["arrowup", "arrowup", "arrowdown", "arrowdown", "arrowleft", "arrowright", "arrowleft", "arrowright", "b", "a"], pos = 0;
     window.addEventListener("keydown", function (e) {
-      var k = e.key.toLowerCase();
+      var k = (e.key || "").toLowerCase(); /* autofill fires keydown without a key */
       pos = k === code[pos] ? pos + 1 : k === code[0] ? 1 : 0;
       if (pos === code.length) { pos = 0; party("↑↑↓↓←→←→BA — a person of culture."); }
     });

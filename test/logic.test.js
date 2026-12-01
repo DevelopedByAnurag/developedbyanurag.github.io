@@ -15,6 +15,10 @@ test("masks IP, AWS-style key and card-like numbers", () => {
   assert.strictEqual(out.text, "host <IP> key <AWS_KEY> card <CARD>");
 });
 
+for (const phone of ["+919000000000", "+91-90000-00000", "+91 90000 00000", "9000000000", "+19005550100", "+1 555 123 4567", "555-123-4567"]) {
+  test(`masks the whole phone number ${phone}`, () => assert.strictEqual(mask(`call ${phone} now`).text, "call <PHONE> now"));
+}
+
 test("leaves ordinary text alone and is repeatable", () => {
   assert.strictEqual(mask("ship it on Friday at 10").count, 0);
   assert.strictEqual(mask("a@b.io").text, mask("a@b.io").text);

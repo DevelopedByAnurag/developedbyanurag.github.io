@@ -149,7 +149,7 @@
         if (k < 1) window.requestAnimationFrame(step);
       })(start);
     }
-    if (!("IntersectionObserver" in window)) { items.forEach(function (i) { i.classList.add("in"); }); return; }
+    if (!("IntersectionObserver" in window)) { items.forEach(function (i) { i.classList.add("in"); }); AB.ready = true; return; }
     var io = new IntersectionObserver(function (entries) {
       var order = 0;
       entries.forEach(function (e) {
@@ -161,17 +161,23 @@
       });
     }, { threshold: 0.08, rootMargin: "0px 0px -4% 0px" });
     items.forEach(function (i) { io.observe(i); });
+    AB.ready = true; /* hidden content is now guaranteed to be revealed */
 
     /* highlight the nav link for the chapter on screen */
-    var links = AB.$$(".links a, .dock a");
-    var alias = { play: "agent" };
+    var navs = AB.$$(".links, .dock");
+    /* sections a menu doesn't list borrow the closest entry it does have */
+    var stand = { agent: ["agent", "about"], play: ["agent", "about"], trophies: ["trophies", "quests"], toolbox: ["toolbox", "quests"] };
     var spy = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
         if (!e.isIntersecting) return;
-        var id = alias[e.target.id] || e.target.id;
-        links.forEach(function (a) {
-          if (a.getAttribute("href") === "#" + id) a.setAttribute("aria-current", "true");
-          else a.removeAttribute("aria-current");
+        var wanted = stand[e.target.id] || [e.target.id];
+        navs.forEach(function (nav) {
+          var current = null;
+          wanted.some(function (id) { current = AB.$('a[href="#' + id + '"]', nav); return current; });
+          AB.$$("a", nav).forEach(function (a) {
+            if (a === current) a.setAttribute("aria-current", "true");
+            else a.removeAttribute("aria-current");
+          });
         });
       });
     }, { rootMargin: "-48% 0px -50% 0px" });

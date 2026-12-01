@@ -73,8 +73,10 @@
       AB.pointer.y = 1 - (e.clientY / AB.view.h) * 2;
       AB.pointer.active = true;
     }, { passive: true });
-    document.addEventListener("pointerleave", function () { AB.pointer.active = false; });
-    window.addEventListener("pointerup", function (e) { if (e.pointerType !== "mouse") AB.pointer.active = false; }, { passive: true });
+    function pointerGone() { AB.pointer.active = false; }
+    document.documentElement.addEventListener("pointerleave", pointerGone);
+    window.addEventListener("pointercancel", pointerGone, { passive: true });
+    window.addEventListener("pointerup", function (e) { if (e.pointerType !== "mouse") pointerGone(); }, { passive: true });
 
     var pending = 0;
     function queueMeasure() {

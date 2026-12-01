@@ -151,13 +151,21 @@
   function init() {
     var items = AB.$$("canvas[data-art]").map(function (c) {
       var item = { c: c, g: c.getContext("2d"), draw: art[c.getAttribute("data-art")], seen: false, p: { x: 0, y: 0, over: false }, dirty: true };
-      c.addEventListener("pointermove", function (e) {
+      var linger = 0;
+      function follow(e) {
         var r = c.getBoundingClientRect();
+        window.clearTimeout(linger);
         item.p.x = ((e.clientX - r.left) / r.width) * W;
         item.p.y = ((e.clientY - r.top) / r.height) * H;
         item.p.over = true;
-      }, { passive: true });
-      c.addEventListener("pointerleave", function () { item.p.over = false; });
+        item.dirty = true;
+      }
+      c.addEventListener("pointermove", follow, { passive: true });
+      c.addEventListener("pointerdown", follow, { passive: true });
+      c.addEventListener("pointerleave", function (e) {
+        /* a finger "leaves" the instant it lifts, so keep its spot for a moment */
+        linger = window.setTimeout(function () { item.p.over = false; item.dirty = true; }, e.pointerType === "mouse" ? 0 : 1600);
+      });
       return item;
     }).filter(function (i) { return i.g && i.draw; });
 

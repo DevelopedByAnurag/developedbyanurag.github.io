@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Anurag Batra — Agentic AI Engineer</title>
   <meta name="description" content="Hi, I'm Anurag Batra, an Agentic AI Engineer (SDE-3) at Okta in Delhi. Multi-agent systems, retrieval, guardrails, and a long trail of curious side quests.">
   <meta name="theme-color" content="#07080f">
@@ -74,7 +74,7 @@
       <div class="hero-copy" data-speed="0.18">
         <p class="eyebrow"><span class="pulse" aria-hidden="true"></span>Delhi, India · <span id="clock">IST</span></p>
         <h1 class="name"><span class="hi">Hi, I’m</span><span class="big" data-depth="1">Anurag</span><span class="big outline" data-depth="1.6">Batra</span></h1>
-        <p class="role">I’m an <b>Agentic AI Engineer</b> (SDE-3) at <b>Okta</b>.<br>I build <span id="rotator" class="rotator">agents that pick the right skill</span><span class="caret" aria-hidden="true"></span></p>
+        <p class="role">I’m an <b>Agentic AI Engineer</b> (SDE-3) at <b>Okta</b>.<br>I build <br class="narrow"><span id="rotator" class="rotator">agents that pick the right skill</span><span class="caret" aria-hidden="true"></span></p>
         <div class="cta">
           <a class="btn btn-solid magnetic" href="#about">Take the tour <span aria-hidden="true">↓</span></a>
           <a class="btn magnetic" href="https://github.com/DevelopedByAnurag" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
@@ -342,6 +342,10 @@
   <script src="js/ui.js"></script>
   <script src="js/art.js"></script>
   <script src="js/play.js"></script>
-  <script>AB.start();</script>
+  <script>
+    if (window.AB && AB.start) AB.start();
+    /* if a script failed to load, show everything rather than a blank page */
+    if (!(window.AB && AB.ready)) document.documentElement.classList.remove("js");
+  </script>
 </body>
 </html>
